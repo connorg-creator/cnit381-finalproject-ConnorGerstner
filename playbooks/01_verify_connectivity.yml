@@ -1,0 +1,12 @@
+---
+- name: Verify connectivity to all devices
+  hosts: network
+  gather_facts: no
+  tasks:
+    - name: Show uptime
+      cisco.ios.ios_command:
+        commands: show version | include uptime
+      register: out
+    - name: Print result
+      debug:
+        var: out.stdout_lines

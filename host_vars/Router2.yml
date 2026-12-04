@@ -1,0 +1,14 @@
+interfaces:
+  - { name: GigabitEthernet0/0/0, ip: 10.0.12.2, mask: 255.255.255.252, desc: 'Link to Router1' }
+  - { name: GigabitEthernet0/0/1, ip: 10.0.23.1, mask: 255.255.255.252, desc: 'Link to Router3' }
+  - { name: GigabitEthernet0/0/2, ip: 192.168.10.12, mask: 255.255.255.0, desc: 'Management' }
+loopbacks:
+  - { name: Loopback101, ip: 10.2.1.1, mask: 255.255.255.0 }
+  - { name: Loopback102, ip: 10.2.2.1, mask: 255.255.255.0 }
+  - { name: Loopback103, ip: 10.2.3.1, mask: 255.255.255.0 }
+eigrp_networks:
+  - '10.0.12.0 0.0.0.3'
+  - '10.0.23.0 0.0.0.3'
+  - '10.2.1.0 0.0.0.255'
+  - '10.2.2.0 0.0.0.255'
+  - '10.2.3.0 0.0.0.255'

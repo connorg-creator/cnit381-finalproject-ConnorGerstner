@@ -1,0 +1,10 @@
+interfaces:
+  - { name: Vlan99, ip: 192.168.10.21, mask: 255.255.255.0, desc: 'Management' }
+trunk_ports:
+  - GigabitEthernet1/0/1
+  - GigabitEthernet1/0/2
+native_trunks:
+  - { name: GigabitEthernet1/0/2, vlan: 99 }
+access_ports:
+  - GigabitEthernet1/0/3
+  - GigabitEthernet1/0/10

@@ -1,0 +1,60 @@
+---
+- name: VLANs and trunks on the switches
+  hosts: switches
+  gather_facts: no
+  tasks:
+    - name: Create VLANs
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 10
+            name: Data
+          - vlan_id: 20
+            name: Voice
+          - vlan_id: 99
+            name: Management
+        state: merged
+
+    - name: Trunk ports
+      cisco.ios.ios_l2_interfaces:
+        config:
+          - name: '{{ item }}'
+            mode: trunk
+            trunk:
+              allowed_vlans:
+                - '10'
+                - '20'
+                - '99'
+        state: merged
+      loop: '{{ trunk_ports }}'
+
+    - name: Native VLAN on the trunk toward the router
+      cisco.ios.ios_config:
+        parents: 'interface {{ item.name }}'
+        lines:
+          - 'switchport trunk native vlan {{ item.vlan }}'
+        save_when: modified
+      loop: '{{ native_trunks | default([]) }}'
+
+    - name: Access ports in the management VLAN
+      cisco.ios.ios_l2_interfaces:
+        config:
+          - name: '{{ item }}'
+            mode: access
+            access:
+              vlan: 99
+        state: merged
+      loop: '{{ access_ports | default([]) }}'
+
+- name: Router side of the trunk
+  hosts: routers
+  gather_facts: no
+  tasks:
+    - name: Trunk subinterfaces
+      cisco.ios.ios_config:
+        parents: 'interface {{ item.name }}'
+        lines:
+          - 'encapsulation dot1Q {{ item.vlan }}'
+          - 'ip address {{ item.ip }} {{ item.mask }}'
+          - 'description {{ item.desc }}'
+        save_when: modified
+      loop: '{{ subinterfaces | default([]) }}'

@@ -1,0 +1,21 @@
+---
+- name: EIGRP on the routers
+  hosts: routers
+  gather_facts: no
+  tasks:
+    - name: Loopbacks
+      cisco.ios.ios_config:
+        parents: 'interface {{ item.name }}'
+        lines:
+          - 'ip address {{ item.ip }} {{ item.mask }}'
+          - 'description Loopback advertised in EIGRP'
+        save_when: modified
+      loop: '{{ loopbacks }}'
+
+    - name: EIGRP networks
+      cisco.ios.ios_config:
+        parents: router eigrp 100
+        lines:
+          - 'network {{ item }}'
+        save_when: modified
+      loop: '{{ eigrp_networks }}'

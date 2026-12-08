@@ -1,0 +1,10 @@
+hostname {{ name }}
+{% for i in interfaces %}
+interface {{ i.name }}
+ description {{ i.desc }}
+{% if i.vlan %}
+ encapsulation dot1Q {{ i.vlan }}
+{% endif %}
+ ip address {{ i.address }} {{ i.netmask }}
+ no shutdown
+{% endfor %}

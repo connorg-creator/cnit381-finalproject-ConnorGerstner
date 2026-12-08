@@ -1,0 +1,31 @@
+devices:
+  - name: Router1
+    interfaces:
+      - { name: GigabitEthernet0/0/0, ip: 192.168.10.11/24, desc: 'Management and trunk to Switch1' }
+      - { name: GigabitEthernet0/0/0.12, vlan: 12, ip: 10.0.12.1/30, desc: 'Link to Router2' }
+      - { name: GigabitEthernet0/0/0.13, vlan: 13, ip: 10.0.13.1/30, desc: 'Link to Router3' }
+      - { name: Loopback101, ip: 10.1.1.1/24, desc: 'Loopback 1' }
+      - { name: Loopback102, ip: 10.1.2.1/24, desc: 'Loopback 2' }
+      - { name: Loopback103, ip: 10.1.3.1/24, desc: 'Loopback 3' }
+  - name: Router2
+    interfaces:
+      - { name: GigabitEthernet0/0/0, ip: 192.168.10.12/24, desc: 'Management and trunk to Switch1' }
+      - { name: GigabitEthernet0/0/0.12, vlan: 12, ip: 10.0.12.2/30, desc: 'Link to Router1' }
+      - { name: GigabitEthernet0/0/0.23, vlan: 23, ip: 10.0.23.1/30, desc: 'Link to Router3' }
+      - { name: Loopback101, ip: 10.2.1.1/24, desc: 'Loopback 1' }
+      - { name: Loopback102, ip: 10.2.2.1/24, desc: 'Loopback 2' }
+      - { name: Loopback103, ip: 10.2.3.1/24, desc: 'Loopback 3' }
+  - name: Router3
+    interfaces:
+      - { name: GigabitEthernet0/0/0, ip: 192.168.10.13/24, desc: 'Management and trunk to Switch2' }
+      - { name: GigabitEthernet0/0/0.13, vlan: 13, ip: 10.0.13.2/30, desc: 'Link to Router1' }
+      - { name: GigabitEthernet0/0/0.23, vlan: 23, ip: 10.0.23.2/30, desc: 'Link to Router2' }
+      - { name: Loopback101, ip: 10.3.1.1/24, desc: 'Loopback 1' }
+      - { name: Loopback102, ip: 10.3.2.1/24, desc: 'Loopback 2' }
+      - { name: Loopback103, ip: 10.3.3.1/24, desc: 'Loopback 3' }
+  - name: Switch1
+    interfaces:
+      - { name: Vlan1, ip: 192.168.10.21/24, desc: 'Management' }
+  - name: Switch2
+    interfaces:
+      - { name: Vlan1, ip: 192.168.10.22/24, desc: 'Management' }

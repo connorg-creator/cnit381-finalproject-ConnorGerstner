@@ -13,7 +13,7 @@
       cisco.ios.ios_banner:
         banner: login
         text: |
-          Authorized access only. CNIT 381 ConnorG
+          Authorized access only. CNIT 381 Connor Gerstner
         state: present
 
     - name: Interface addresses and descriptions
@@ -25,3 +25,13 @@
           - no shutdown
         save_when: modified
       loop: '{{ interfaces }}'
+
+    - name: Router subinterfaces for the VLAN links
+      cisco.ios.ios_config:
+        parents: 'interface {{ item.name }}'
+        lines:
+          - 'encapsulation dot1Q {{ item.vlan }}'
+          - 'ip address {{ item.ip }} {{ item.mask }}'
+          - 'description {{ item.desc }}'
+        save_when: modified
+      loop: '{{ subinterfaces | default([]) }}'

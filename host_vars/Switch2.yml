@@ -1,6 +1,5 @@
 interfaces:
-  - { name: Vlan99, ip: 192.168.10.22, mask: 255.255.255.0, desc: 'Management' }
+  - { name: Vlan1, ip: 192.168.10.22, mask: 255.255.255.0, desc: 'Management' }
 trunk_ports:
   - GigabitEthernet1/0/1
-access_ports:
   - GigabitEthernet1/0/3

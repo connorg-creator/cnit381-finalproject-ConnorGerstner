@@ -3,6 +3,11 @@
   hosts: switches
   gather_facts: no
   tasks:
+
+    - name: Put switches in VTP transparent mode so they can own their VLANs
+      cisco.ios.ios_config:
+        lines:
+          - vtp mode transparent
     - name: Create the VLANs that carry the router links
       cisco.ios.ios_vlans:
         config:
